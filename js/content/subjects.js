@@ -26,7 +26,12 @@ L2.subject({
   chapters: [
     { id: 'asymptotique', title: 'Comparaison asymptotique' },
     { id: 'series', title: 'Séries numériques' },
-    { id: 'integrales-gen', title: 'Intégrales généralisées' },
+    { id: 'integrales-gen', title: 'Intégrales généralisées', sections: [
+      'Convergence triviale, divergence grossière',
+      'Intégrales de référence',
+      'Comparaison des intégrales de fonctions positives',
+      'Extension des règles de calcul',
+      'Convergence absolue'] },
     { id: 'series-fonctions', title: 'Séries de fonctions' },
     { id: 'series-entieres', title: 'Séries entières' }
   ]
