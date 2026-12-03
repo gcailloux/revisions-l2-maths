@@ -64,6 +64,12 @@ window.PLOT = (function () {
     const box = opt.box || autoBox([].concat(...polys), (opt.marks || []).map(m => [m.x, m.y]));
     const F = frame(box, opt);
     let s = axes(F);
+    if (opt.aire) {   // aire sous le graphe de opt.aire.f entre a et b (densité, probabilité)
+      const { f, a, b } = opt.aire, N = 120, P = [[a, 0]];
+      for (let i = 0; i <= N; i++) { const x = a + (b - a) * i / N; P.push([x, f(x)]); }
+      P.push([b, 0]);
+      s += `<polygon class="aire" points="${P.map(p => r1(F.X(p[0])) + ',' + r1(F.Y(Math.max(box[2], Math.min(box[3], p[1]))))).join(' ')}"/>`;
+    }
     (opt.lines || []).forEach(l => { s += `<line class="tg" x1="${r1(F.X(l[0]))}" y1="${r1(F.Y(l[1]))}" x2="${r1(F.X(l[2]))}" y2="${r1(F.Y(l[3]))}"/>`; });
     polys.forEach((p, i) => { s += `<path class="${curves[i].cls || 'cv'}" d="${pathD(F, p, box)}"/>`; });
     s += marksSvg(F, opt.marks);

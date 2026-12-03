@@ -227,6 +227,7 @@ svg.plot .ax { stroke: var(--muted); stroke-width: 1; opacity: .7; }
 svg.plot .cv { fill: none; stroke: var(--sc-ink); stroke-width: 2.2; stroke-linejoin: round; stroke-linecap: round; }
 svg.plot .cv2 { fill: none; stroke: var(--muted); stroke-width: 1.6; stroke-dasharray: 5 4; }
 svg.plot .tg { stroke: var(--warn, #c92a2a); stroke-width: 1.5; stroke-dasharray: 5 3; }
+svg.plot .aire { fill: color-mix(in srgb, var(--sc) 28%, transparent); stroke: none; }
 svg.plot .rect { fill: color-mix(in srgb, var(--sc) 20%, transparent); stroke: var(--sc-ink); stroke-width: 1; }
 svg.plot circle { fill: var(--text); }
 svg.plot text { font-family: var(--font-ui); font-size: 12px; fill: var(--text); }

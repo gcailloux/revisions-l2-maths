@@ -51,7 +51,7 @@ L2.subject({
       'Couples de variables aléatoires discrètes : loi jointe, lois marginales',
       'Lois conditionnelles : théorème de Bayes, indépendance'] },
     { id: 'va-densite', title: 'Variables aléatoires réelles à densité', sections: [
-      'Généralités : définitions',
+      'Généralités : densité, fonction de répartition, espérance, variance, transformations',
       'Lois usuelles : uniforme, exponentielle, normale centrée réduite, normale',
       'Suite du chapitre à venir'] }
   ]
