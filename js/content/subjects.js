@@ -39,7 +39,7 @@ L2.subject({
 
 L2.subject({
   id: 'probas', name: 'Probabilités et statistiques 1', color: '#2b8a3e', ink: '#237032', on: '#ffffff',
-  desc: 'Dénombrement et probabilités sur un univers fini, variables aléatoires discrètes, variables aléatoires à densité.',
+  desc: 'Dénombrement et probabilités sur un univers fini, variables aléatoires discrètes, variables aléatoires à densité, théorèmes limites et intervalles de confiance.',
   chapters: [
     { id: 'denombrement', title: 'Dénombrement et probabilités sur un univers fini', sections: [
       'Dénombrements',
@@ -51,9 +51,9 @@ L2.subject({
       'Couples de variables aléatoires discrètes : loi jointe, lois marginales',
       'Lois conditionnelles : théorème de Bayes, indépendance'] },
     { id: 'va-densite', title: 'Variables aléatoires réelles à densité', sections: [
-      'Généralités : densité, fonction de répartition, espérance, variance, transformations',
-      'Lois usuelles : uniforme, exponentielle, normale centrée réduite, normale',
-      'Suite du chapitre à venir'] }
+      'Généralités : fonction continue par morceaux généralisée, densité de probabilité, variable aléatoire à densité, lois usuelles (uniforme, exponentielle, normale centrée réduite, normale), fonction de répartition, espérance',
+      'Théorèmes limites et applications : loi forte des grands nombres, loi faible des grands nombres (inégalités de Markov et de Bienaymé-Tchebychev), théorème central limite, approximation normale de la loi binomiale, amélioration de l’approximation',
+      'Intervalle de confiance'] }
   ]
 });
 

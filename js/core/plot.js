@@ -12,7 +12,7 @@ window.PLOT = (function () {
     const W = opt.w || 300, Hmax = opt.hmax || 300, pad = 16;
     const dx = (x1 - x0) || 1, dy = (y1 - y0) || 1;
     let sx = (W - 2 * pad) / dx, sy = sx;
-    if (opt.free) sy = Math.min((Hmax - 2 * pad) / dy, sx * 3);
+    if (opt.free) sy = opt.stretch ? (Hmax - 2 * pad) / dy : Math.min((Hmax - 2 * pad) / dy, sx * 3);
     else if (dy * sy > Hmax - 2 * pad) { sx = sy = (Hmax - 2 * pad) / dy; }
     return {
       X: x => pad + (x - x0) * sx, Y: y => pad + (y1 - y) * sy,
@@ -101,7 +101,34 @@ window.PLOT = (function () {
     return `<svg class="plot" viewBox="0 0 ${r1(F.W)} ${r1(F.H)}" width="${r1(F.W)}" role="img" aria-label="${opt.label || 'somme de Riemann'}">${s}</svg>`;
   }
 
+  /* Histogramme : barres [x, hauteur] de largeur opt.bw (1 par défaut) centrées en x, plus des courbes éventuelles.
+     opt.hl = [x1, x2] : barres surlignées (x1 ≤ x ≤ x2). */
+  function histo(bars, curves, opt) {
+    opt = Object.assign({ free: true, stretch: true, hmax: 180, w: 300 }, opt || {});
+    const bw = opt.bw || 1, polys = (curves || []).map(sample);
+    let ymax = 0;
+    bars.forEach(b => { ymax = Math.max(ymax, b[1]); });
+    polys.forEach(p => p.forEach(q => { if (q) ymax = Math.max(ymax, q[1]); }));
+    const xs = bars.map(b => b[0]);
+    const box = opt.box || [Math.min(...xs) - bw, Math.max(...xs) + bw, -ymax * 0.04, ymax * 1.08];
+    const F = frame(box, opt);
+    let s = axes(F);
+    bars.forEach(([x, y]) => {
+      const att = `x="${r1(F.X(x - bw / 2))}" y="${r1(F.Y(y))}" width="${r1(F.X(x + bw / 2) - F.X(x - bw / 2))}" height="${r1(F.Y(0) - F.Y(y))}"`;
+      s += `<rect class="rect" ${att}/>`;
+      if (opt.hl && x >= opt.hl[0] && x <= opt.hl[1]) s += `<rect class="aire" ${att}/>`;
+    });
+    if (opt.aire) {   // aire sous une courbe entre a et b, par-dessus les barres
+      const { f, a, b } = opt.aire, N = 120, P = [[a, 0]];
+      for (let i = 0; i <= N; i++) { const x = a + (b - a) * i / N; P.push([x, f(x)]); }
+      P.push([b, 0]);
+      s += `<polygon class="aire" points="${P.map(p => r1(F.X(p[0])) + ',' + r1(F.Y(Math.min(box[3], p[1])))).join(' ')}"/>`;
+    }
+    polys.forEach((p, i) => { s += `<path class="${curves[i].cls || 'cv'}" d="${pathD(F, p, box)}"/>`; });
+    return `<svg class="plot" viewBox="0 0 ${r1(F.W)} ${r1(F.H)}" width="${r1(F.W)}" role="img" aria-label="${opt.label || 'histogramme'}">${s}</svg>`;
+  }
+
   const fig = (...items) => '<div class="plot-fig">' + items.map(([svg, cap]) => '<figure>' + svg + (cap ? '<figcaption>' + cap + '</figcaption>' : '') + '</figure>').join('') + '</div>';
 
-  return { courbe, riemann, fig };
+  return { courbe, riemann, histo, fig };
 })();

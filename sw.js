@@ -2,7 +2,7 @@
    La liste PRECACHE et la VERSION sont régénérées par tools/maj-hors-ligne.ps1
    (à relancer après chaque ajout ou modification de fichier). */
 // <auto>
-const VERSION = '20261203-155350';
+const VERSION = '20261203-165610';
 const PRECACHE = [
   './',
   './index.html',
