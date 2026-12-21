@@ -124,6 +124,41 @@ L2.subject({
 });
 
 L2.subject({
+  id: 'arith-groupes', sem: 2, name: 'Arithmétique et Groupes', color: '#d6336c', ink: '#a61e4d', on: '#ffffff',
+  desc: 'Divisibilité, congruences, ℤ/nℤ et RSA, permutations, groupes.',
+  chapters: [
+    { id: 'entiers', title: 'Arithmétique dans ℤ', sections: [
+      'Divisibilité et division euclidienne',
+      'PGCD, algorithme d’Euclide, identité de Bézout',
+      'Entiers premiers entre eux, lemme de Gauss, PPCM',
+      'Nombres premiers et décomposition'] },
+    { id: 'congruences', title: 'Polynômes, équations ax + by = c, congruences', sections: [
+      'Division euclidienne et PGCD dans K[X]',
+      'L’équation ax + by = c dans ℤ',
+      'Congruences',
+      'Théorème des restes chinois'] },
+    { id: 'znz', title: 'L’anneau ℤ/nℤ, indicatrice d’Euler, RSA', sections: [
+      'L’anneau ℤ/nℤ et ses éléments inversibles',
+      'Restes chinois : deuxième version',
+      'Indicatrice d’Euler',
+      'Ordre d’un inversible, théorème d’Euler-Fermat',
+      'Le chiffrement RSA'] },
+    { id: 'permutations', title: 'Permutations', sections: [
+      'Le groupe symétrique',
+      'Cycles, orbites et décomposition',
+      'Ordre d’une permutation',
+      'Conjugaison et type',
+      'Signature'] },
+    { id: 'groupes', title: 'Groupes', sections: [
+      'Groupes et sous-groupes',
+      'Ordre d’un élément, groupes monogènes et cycliques',
+      'Morphismes de groupes',
+      'Classes modulo un sous-groupe, théorème de Lagrange',
+      'Sous-groupes distingués et groupes quotients'] }
+  ]
+});
+
+L2.subject({
   id: 'progfonc', sem: 2, name: 'Programmation fonctionnelle', color: '#9775fa', ink: '#5f3dc4', on: '#1a0b3d',
   desc: 'Programmer en Haskell : fonctions, récursivité, listes, classes de types, ordre supérieur, types de données et arbres.',
   chapters: [
@@ -160,40 +195,5 @@ L2.subject({
       'Arbres équilibrés et tas binaires',
       'Codage de Huffman',
       'Quadtrees et images'] }
-  ]
-});
-
-L2.subject({
-  id: 'arith-groupes', sem: 2, name: 'Arithmétique et Groupes', color: '#d6336c', ink: '#a61e4d', on: '#ffffff',
-  desc: 'Divisibilité, congruences, ℤ/nℤ et RSA, permutations, groupes.',
-  chapters: [
-    { id: 'entiers', title: 'Arithmétique dans ℤ', sections: [
-      'Divisibilité et division euclidienne',
-      'PGCD, algorithme d’Euclide, identité de Bézout',
-      'Entiers premiers entre eux, lemme de Gauss, PPCM',
-      'Nombres premiers et décomposition'] },
-    { id: 'congruences', title: 'Polynômes, équations ax + by = c, congruences', sections: [
-      'Division euclidienne et PGCD dans K[X]',
-      'L’équation ax + by = c dans ℤ',
-      'Congruences',
-      'Théorème des restes chinois'] },
-    { id: 'znz', title: 'L’anneau ℤ/nℤ, indicatrice d’Euler, RSA', sections: [
-      'L’anneau ℤ/nℤ et ses éléments inversibles',
-      'Restes chinois : deuxième version',
-      'Indicatrice d’Euler',
-      'Ordre d’un inversible, théorème d’Euler-Fermat',
-      'Le chiffrement RSA'] },
-    { id: 'permutations', title: 'Permutations', sections: [
-      'Le groupe symétrique',
-      'Cycles, orbites et décomposition',
-      'Ordre d’une permutation',
-      'Conjugaison et type',
-      'Signature'] },
-    { id: 'groupes', title: 'Groupes', sections: [
-      'Groupes et sous-groupes',
-      'Ordre d’un élément, groupes monogènes et cycliques',
-      'Morphismes de groupes',
-      'Classes modulo un sous-groupe, théorème de Lagrange',
-      'Sous-groupes distingués et groupes quotients'] }
   ]
 });
