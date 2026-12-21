@@ -109,8 +109,18 @@ L2.subject({
 
 L2.subject({
   id: 'analyse4', sem: 2, name: 'Analyse 4', color: '#1c6fd1', ink: '#1659a8', on: '#ffffff',
-  desc: 'Le plan et les chapitres seront ajoutés à partir des documents du cours.',
-  chapters: []
+  desc: 'Séries de fonctions, séries entières, fonctions de plusieurs variables.',
+  chapters: [
+    { id: 'series-fonctions', title: 'Séries de fonctions', sections: [
+      'Rappels sur les suites de fonctions',
+      'Modes de convergence d’une série de fonctions',
+      'Continuité et limites de la somme',
+      'Intégration terme à terme',
+      'Dérivation terme à terme',
+      'Étudier la fonction somme'] },
+    { id: 'series-entieres', title: 'Séries entières' },
+    { id: 'plusieurs-variables', title: 'Fonctions de plusieurs variables' }
+  ]
 });
 
 L2.subject({
