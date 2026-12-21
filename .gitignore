@@ -7,3 +7,6 @@ Thumbs.db
 *.jpg
 *.jpeg
 *.pdf
+*.zip
+/*.txt
+sources/

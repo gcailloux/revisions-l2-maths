@@ -1,8 +1,11 @@
-/* Matières et plans de chapitres (L2 Mathématiques, semestre 3).
+/* Matières et plans de chapitres (L2 Mathématiques), par semestre (sem : 1 ou 2).
+   Une matière sans chapitre apparaît « contenu à venir ».
    Les chapitres sans fichier de contenu apparaissent « en cours de rédaction ». */
 
+/* ==================== Semestre 1 ==================== */
+
 L2.subject({
-  id: 'algebre3', name: 'Algèbre 3', color: '#f2a100', ink: '#9a5a00', on: '#2b1a00',
+  id: 'algebre3', sem: 1, name: 'Algèbre 3', color: '#f2a100', ink: '#9a5a00', on: '#2b1a00',
   desc: 'Coordonnées et changement de base, projections et symétries ; diagonalisation et suites récurrentes linéaires.',
   chapters: [
     { id: 'coordonnees', title: 'Coordonnées, changement de base', sections: [
@@ -21,7 +24,7 @@ L2.subject({
 });
 
 L2.subject({
-  id: 'analyse3', name: 'Analyse 3', color: '#1c6fd1', ink: '#1659a8', on: '#ffffff',
+  id: 'analyse3', sem: 1, name: 'Analyse 3', color: '#1c6fd1', ink: '#1659a8', on: '#ffffff',
   desc: 'Séries numériques, intégrales généralisées, séries de fonctions, séries entières.',
   chapters: [
     { id: 'asymptotique', title: 'Comparaison asymptotique' },
@@ -38,7 +41,7 @@ L2.subject({
 });
 
 L2.subject({
-  id: 'probas', name: 'Probabilités et statistiques 1', color: '#2b8a3e', ink: '#237032', on: '#ffffff',
+  id: 'probas', sem: 1, name: 'Probabilités et statistiques 1', color: '#2b8a3e', ink: '#237032', on: '#ffffff',
   desc: 'Dénombrement et probabilités sur un univers fini, variables aléatoires discrètes, variables aléatoires à densité, théorèmes limites et intervalles de confiance.',
   chapters: [
     { id: 'denombrement', title: 'Dénombrement et probabilités sur un univers fini', sections: [
@@ -58,7 +61,7 @@ L2.subject({
 });
 
 L2.subject({
-  id: 'algo', name: 'Algorithmique', color: '#e8590c', ink: '#c2440a', on: '#ffffff',
+  id: 'algo', sem: 1, name: 'Algorithmique', color: '#e8590c', ink: '#c2440a', on: '#ffffff',
   desc: 'Algorithmique en pseudo-code : listes et tris élémentaires, arbres, tris élaborés.',
   chapters: [
     { id: 'listes', title: 'Listes', sections: [
@@ -78,7 +81,7 @@ L2.subject({
 });
 
 L2.subject({
-  id: 'aai', name: 'Analyse et applications informatiques', color: '#15aabf', ink: '#0b7285', on: '#ffffff',
+  id: 'aai', sem: 1, name: 'Analyse et applications informatiques', color: '#15aabf', ink: '#0b7285', on: '#ffffff',
   desc: 'Suites de fonctions, intégration (sommes de Riemann, continuité uniforme), courbes paramétrées.',
   chapters: [
     { id: 'suites-fonctions', title: 'Suites de fonctions : convergence simple, convergence uniforme' },
@@ -94,4 +97,64 @@ L2.subject({
       'Longueur d’un arc',
       'Applications : tracé numérique, courbes de Bézier'] }
   ]
+});
+
+/* ==================== Semestre 2 ==================== */
+
+L2.subject({
+  id: 'algebre4', sem: 2, name: 'Algèbre 4', color: '#f2a100', ink: '#9a5a00', on: '#2b1a00',
+  desc: 'Le plan et les chapitres seront ajoutés à partir des documents du cours.',
+  chapters: []
+});
+
+L2.subject({
+  id: 'analyse4', sem: 2, name: 'Analyse 4', color: '#1c6fd1', ink: '#1659a8', on: '#ffffff',
+  desc: 'Le plan et les chapitres seront ajoutés à partir des documents du cours.',
+  chapters: []
+});
+
+L2.subject({
+  id: 'progfonc', sem: 2, name: 'Programmation fonctionnelle', color: '#9775fa', ink: '#5f3dc4', on: '#1a0b3d',
+  desc: 'Programmer en Haskell : fonctions, récursivité, listes, classes de types, ordre supérieur, types de données et arbres.',
+  chapters: [
+    { id: 'bases', title: 'Premiers pas en Haskell', sections: [
+      'La programmation fonctionnelle : fonctions pures, évaluation paresseuse',
+      'Types de base, listes et tuples',
+      'Définir une fonction : if, gardes, where, let',
+      'Signatures, polymorphisme, composition',
+      'Fonctions utiles du Prelude'] },
+    { id: 'recursivite', title: 'Récursivité et filtrage par motifs', sections: [
+      'Définition récursive : base et hérédité',
+      'Prouver qu’une fonction est correcte',
+      'Filtrage par motifs',
+      'Traitement récursif des listes',
+      'Récursivité terminale'] },
+    { id: 'zf-classes', title: 'ZF-expressions, curryfication et classes de types', sections: [
+      'Listes en compréhension (ZF-expressions)',
+      'Fonctions anonymes',
+      'Curryfication et application partielle',
+      'Classes de types'] },
+    { id: 'ordre-superieur', title: 'Fonctions d’ordre supérieur', sections: [
+      'map et filter',
+      'all, any, takeWhile, dropWhile, zipWith',
+      'foldr et foldl',
+      'Propriétés des fold'] },
+    { id: 'types', title: 'Définir ses propres types', sections: [
+      'Synonymes de types : type',
+      'Types de données : data, constructeurs, records',
+      'Types paramétrés : Maybe',
+      'Types récursifs : Nat, listes, expressions',
+      'Classes et instances, deriving'] },
+    { id: 'arbres', title: 'Arbres en Haskell', sections: [
+      'Arbres binaires de recherche',
+      'Arbres équilibrés et tas binaires',
+      'Codage de Huffman',
+      'Quadtrees et images'] }
+  ]
+});
+
+L2.subject({
+  id: 'arith-groupes', sem: 2, name: 'Arithmétique et Groupes', color: '#d6336c', ink: '#a61e4d', on: '#ffffff',
+  desc: 'Le plan et les chapitres seront ajoutés à partir des documents du cours.',
+  chapters: []
 });

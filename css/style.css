@@ -102,6 +102,18 @@ main { padding: 28px 32px 80px; max-width: 1240px; width: 100%; padding-bottom: 
 .hero-sections div { background: var(--panel-2); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; display: flex; flex-direction: column; gap: 4px; }
 .hero-sections span { font-size: 14px; color: var(--muted); }
 .review-banner { display: block; margin-top: 16px; padding: 12px 16px; border-radius: 10px; background: var(--review-bg); color: var(--review); border: 1px solid color-mix(in srgb, var(--review) 30%, transparent); }
+/* Onglets de semestre (accueil) et groupe replié du menu */
+.sem-tabs { display: flex; gap: 6px; margin-top: 24px; border-bottom: 1px solid var(--border-strong); }
+.sem-tab { padding: 10px 18px; border: 1px solid transparent; border-bottom: none; border-radius: 10px 10px 0 0; color: var(--muted); font-weight: 600; font-size: 15.5px; margin-bottom: -1px; }
+.sem-tab:hover { color: var(--text); text-decoration: none; background: var(--panel-2); }
+.sem-tab.active { color: var(--text); background: var(--panel); border-color: var(--border-strong); box-shadow: inset 0 3px 0 var(--accent); }
+.nav-sem { margin-top: 14px; border-top: 1px solid var(--border); }
+.nav-sem > summary { cursor: pointer; list-style: none; display: flex; align-items: center; gap: 6px; margin: 6px 0 4px; padding: 8px 10px; border-radius: 8px; }
+.nav-sem > summary::-webkit-details-marker { display: none; }
+.nav-sem > summary::before { content: "▸"; transition: transform .15s; }
+.nav-sem[open] > summary::before { transform: rotate(90deg); }
+.nav-sem > summary:hover { background: var(--panel-2); color: var(--text); }
+.subject-card.vide { border-top-style: dashed; }
 .subject-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; margin-top: 20px; }
 .subject-card { background: var(--panel); border: 1px solid var(--border); border-top: 5px solid var(--sc); border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 10px; box-shadow: var(--shadow); }
 .sc-main { color: var(--text); }
@@ -207,6 +219,8 @@ table.t th { background: var(--panel-2); }
 pre.code { background: var(--code-bg); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; overflow-x: auto; font-family: var(--font-mono); font-size: 14px; line-height: 1.5; -webkit-overflow-scrolling: touch; }
 code { font-family: var(--font-mono); font-size: .9em; }
 pre.pseudo { border-left: 4px solid var(--sc); line-height: 1.6; }
+pre.hs { border-left: 4px solid var(--sc); }
+pre.hs .tk-res { color: var(--ok); font-weight: 700; } pre.hs .tk-ps { color: var(--muted); font-weight: 700; user-select: none; }
 /* Dessins d'arbres (SVG généré) */
 .tree-fig { display: flex; flex-wrap: wrap; gap: 18px; justify-content: center; margin: 10px 0; overflow-x: auto; }
 .tree-fig figure { margin: 0; text-align: center; }

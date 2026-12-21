@@ -1,7 +1,14 @@
 # Révisions L2 Maths
 
-Site statique de révision pour la L2 de mathématiques (semestre 3) : Algèbre 3, Analyse 3,
-Probabilités et statistiques 1, Algorithmique, Analyse et applications informatiques.
+Site statique de révision pour la L2 de mathématiques, rangé par semestre :
+
+- **Semestre 2** (ouvert par défaut) : Algèbre 4, Analyse 4, Programmation fonctionnelle (Haskell),
+  Arithmétique et Groupes ;
+- **Semestre 1** (onglet à part) : Algèbre 3, Analyse 3, Probabilités et statistiques 1, Algorithmique,
+  Analyse et applications informatiques.
+
+Le semestre ouvert par défaut est `semestreCourant` dans `js/core/registry.js` ; celui d'une matière est
+son champ `sem` dans `js/content/subjects.js`. Une matière sans chapitre s'affiche « contenu à venir ».
 
 Chaque chapitre a quatre sections : **Cours** (définitions, théorèmes, démonstrations, remarques,
 exemples), **Fiches** (synthèse), **Exercices** (corrigés, avec un bouton « + Un exercice de ce
@@ -17,6 +24,11 @@ genre ») et **Fiches méthodes** (cas typiques et démarche de résolution).
   charger `tools/verif-contenu.js` puis lancer `await verifChapitre('probas', 'denombrement', 100)` :
   erreurs de formules, valeurs indéfinies et corrections détaillées manquantes, y compris pour les
   exercices générés.
+
+- Vérifier le code Haskell d'un chapitre (développement, avec Node) :
+  `node --stack-size=4000 tools/verif-haskell.js arbres 40`. Chaque ligne `> expr ==> résultat` est évaluée
+  et comparée, avec vérification des types, y compris dans 40 tirages de chaque générateur. L'évaluateur
+  `tools/mini-haskell.js` ne couvre que la partie de Haskell utilisée dans le cours : ce n'est pas GHC.
 
 ## Hors ligne sur tablette
 
@@ -84,3 +96,5 @@ js/app.js                  routage et rendu
   `rng` est un générateur aléatoire à graine : un exercice généré est entièrement déterminé par sa graine.
 - Les formules s'écrivent en LaTeX entre `$...$` / `$$...$$` (utiliser ``String.raw`...` ``).
   Le code Python s'insère avec `L2.code(...)`.
+- Le code Haskell s'écrit dans un gabarit `` L2.hs`...` `` : `{{code}}` dans une phrase, `~~~ ... ~~~` pour un
+  bloc testé, `~~~x ... ~~~` pour un bloc non testé, `´` à la place de l'accent grave de Haskell.

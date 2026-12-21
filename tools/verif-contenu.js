@@ -30,6 +30,7 @@
       renderMathInElement(box, { delimiters: [{ left: '$$', right: '$$', display: true }, { left: '$', right: '$', display: false }], macros: M, throwOnError: false });
       const ke = box.querySelectorAll('.katex-error');
       if (ke.length) out.errs.push(label + ' : ' + ke[0].title + ' | ' + ke[0].textContent.slice(0, 60));
+      box.querySelectorAll('pre, code').forEach(e => e.remove());   // le « $ » du code est légitime
       if (/\$/.test(box.textContent)) out.bad.push(label + ' : $ orphelin ' + (box.textContent.match(/.{30}\$.{30}/) || [''])[0]);
     };
     const D = C.details || {};

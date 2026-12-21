@@ -87,11 +87,33 @@
     }
     return out + esc(src.slice(last));
   }
+  /* Haskell : mots-clés, types (majuscule), lignes de session « > … ==> … » */
+  const HS_KW = new Set('if then else case of let in where data type class instance deriving import module do infixl infixr infix hiding qualified newtype'.split(' '));
+  function highlightHs(src) {
+    const re = /(--(?![!#$%&*+./<=>?@\\^|~:])[^\n]*|\{-[\s\S]*?-\})|("(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])')|(==>)|(\b\d+(?:\.\d+)?(?:e-?\d+)?\b)|([A-Za-zÀ-ÖØ-öø-ÿ_][A-Za-zÀ-ÖØ-öø-ÿ0-9_']*)/g;
+    let out = '', last = 0, m;
+    while ((m = re.exec(src))) {
+      out += esc(src.slice(last, m.index));
+      if (m[1]) out += '<span class="tk-com">' + esc(m[1]) + '</span>';
+      else if (m[2]) out += '<span class="tk-str">' + esc(m[2]) + '</span>';
+      else if (m[3]) out += '<span class="tk-res">==&gt;</span>';
+      else if (m[4]) out += '<span class="tk-num">' + m[4] + '</span>';
+      else {
+        const w = m[5], bol = m.index === 0 || src[m.index - 1] === '\n';
+        if (HS_KW.has(w)) out += '<span class="tk-kw">' + w + '</span>';
+        else if (/^[A-ZÀ-Þ]/.test(w)) out += '<span class="tk-bi">' + w + '</span>';
+        else if (bol) out += '<span class="tk-fn">' + w + '</span>';
+        else out += w;
+      }
+      last = re.lastIndex;
+    }
+    return (out + esc(src.slice(last))).replace(/^&gt; /gm, '<span class="tk-ps">&gt; </span>');
+  }
   function typeset(el) {
     $$('pre.code code', el).forEach(c => {
       if (c.dataset.hl) return;
-      const pseudo = c.parentElement.classList.contains('pseudo');
-      c.innerHTML = pseudo ? highlightPseudo(c.textContent) : highlightPy(c.textContent);
+      const cl = c.parentElement.classList;
+      c.innerHTML = (cl.contains('pseudo') ? highlightPseudo : cl.contains('hs') ? highlightHs : highlightPy)(c.textContent);
       c.dataset.hl = '1';
     });
     if (window.renderMathInElement) {
@@ -471,8 +493,9 @@
       '<a class="nav-link ' + (p.length === 0 ? 'active' : '') + '" href="#/">Accueil</a>' +
       '<a class="nav-link ' + (p[0] === 'revisions' ? 'active' : '') + '" href="#/revisions">À retravailler' +
       (rc ? ' <span class="count">' + rc + '</span>' : '') + '</a>' +
-      '<div class="nav-title">Matières</div>';
-    L2.subjects.forEach(s => {
+      '';
+    const navSubject = s => {
+      let html = '';
       const active = s.id === sid;
       html += '<a class="nav-subject ' + (active ? 'active' : '') + '" href="#/s/' + s.id + '" style="' + scStyle(s) + '"><span class="dot"></span>' + esc(s.name) + '</a>';
       if (active) {
@@ -482,12 +505,26 @@
             '<span class="num">' + c.num + '</span><span>' + esc(c.title) + '</span></a>';
         }).join('') + '</div>';
       }
+      return html;
+    };
+    // semestre en cours : toujours déplié ; autres semestres : repliés, sauf si on y navigue
+    const semPage = p[0] === 'semestre' ? +p[1] : sid ? L2.byId[sid].sem : 0;
+    html += '<div class="nav-title">Semestre ' + L2.semestreCourant + '</div>' + subjectsOf(L2.semestreCourant).map(navSubject).join('');
+    semestres().filter(n => n !== L2.semestreCourant).forEach(n => {
+      const open = semPage === n || !!semOuvert[n];
+      html += '<details class="nav-sem" data-sem="' + n + '"' + (open ? ' open' : '') + '><summary class="nav-title">Semestre ' + n + '</summary>' +
+        subjectsOf(n).map(navSubject).join('') + '</details>';
     });
     side.innerHTML = html;
+    $$('.nav-sem', side).forEach(d => d.addEventListener('toggle', () => { semOuvert[d.dataset.sem] = d.open; }));
   }
+  const semOuvert = {};
+  function semestres() { return [...new Set(L2.subjects.map(s => s.sem))].sort((x, y) => y - x); }
+  function subjectsOf(n) { return L2.subjects.filter(s => s.sem === n); }
+  function semLink(n) { return n === L2.semestreCourant ? '#/' : '#/semestre/' + n; }
 
   /* ======================= Pages ======================= */
-  function renderHome() {
+  function renderHome(sem) {
     setRootSc(null);
     const rc = reviewCount();
     main.innerHTML =
@@ -496,7 +533,13 @@
       'organisés par matière et par chapitre — chaque chapitre reste dans sa matière.</p>' +
       '<div class="hero-sections">' + SECTIONS.map(s => '<div><strong>' + s.label + '</strong><span>' + s.desc + '</span></div>').join('') + '</div></section>' +
       (rc ? '<a class="review-banner" href="#/revisions"><strong>' + rc + '</strong> exercice' + (rc > 1 ? 's' : '') + ' marqué' + (rc > 1 ? 's' : '') + ' « à retravailler » →</a>' : '') +
-      '<div class="subject-grid">' + L2.subjects.map(s => {
+      '<nav class="sem-tabs" aria-label="Semestres">' + semestres().map(n =>
+        '<a class="sem-tab' + (n === sem ? ' active' : '') + '" href="' + semLink(n) + '"' + (n === sem ? ' aria-current="page"' : '') + '>Semestre ' + n + '</a>').join('') + '</nav>' +
+      '<div class="subject-grid">' + subjectsOf(sem).map(s => {
+        if (!s.chapters.length) {
+          return '<article class="subject-card vide" style="' + scStyle(s) + '"><a class="sc-main" href="#/s/' + s.id + '"><h2>' + esc(s.name) + '</h2>' +
+            '<p>' + esc(s.desc) + '</p></a><div class="sc-stats"><span class="tag">contenu à venir</span></div></article>';
+        }
         const av = availableChapters(s).length;
         const pr = subjectProgress(s);
         const pct = pr.total ? Math.round(100 * pr.ok / pr.total) : 0;
@@ -543,13 +586,13 @@
   }
 
   function subjectHeader(s, sec, ch) {
-    const crumbs = '<a href="#/">Accueil</a><span>›</span><a href="#/s/' + s.id + '">' + esc(s.name) + '</a>' +
+    const crumbs = '<a href="#/">Accueil</a><span>›</span><a href="' + semLink(s.sem) + '">Semestre ' + s.sem + '</a><span>›</span><a href="#/s/' + s.id + '">' + esc(s.name) + '</a>' +
       (ch ? '<span>›</span><span>Chapitre ' + ch.num + '</span>' : '');
     const tabs = SECTIONS.map(x => '<a class="tab ' + (x.id === sec ? 'active' : '') + '" href="' + chapterLink(s.id, x.id, ch && ch.id) + '">' + x.label + '</a>').join('');
     return '<div class="subject-head"><div class="crumbs">' + crumbs + '</div>' +
       '<h1>' + (ch ? '<span class="chnum">Chapitre ' + ch.num + '</span>' + esc(ch.title) : esc(s.name)) + '</h1>' +
       (ch ? '' : '<p class="subtitle">' + esc(s.desc) + '</p>') +
-      '<nav class="tabs">' + tabs + '</nav></div><div id="view"></div>';
+      (s.chapters.length ? '<nav class="tabs">' + tabs + '</nav>' : '') + '</div><div id="view"></div>';
   }
 
   function renderSubject(sid, sec, cid) {
@@ -558,6 +601,10 @@
     const ch = cid ? s.chapters.find(c => c.id === cid) : null;
     main.innerHTML = subjectHeader(s, sec, ch);
     const view = $('#view');
+    if (!s.chapters.length) {
+      view.innerHTML = '<div class="pending-box"><h2>Contenu à venir</h2><p>Cette matière n\'a pas encore de chapitre : son plan sera construit à partir des documents du cours.</p></div>';
+      return;
+    }
     if (cid && !ch) { view.innerHTML = '<p>Chapitre introuvable.</p>'; return; }
     if (!sec) { renderOverview(view, s); return; }
     if (!ch) { renderPicker(view, s, sec); return; }
@@ -871,7 +918,7 @@
       view.innerHTML = '<div class="pending-box"><p>Rien pour l\'instant. Dans les exercices, le bouton « À retravailler » ajoute un exercice ici.</p></div>';
       return;
     }
-    L2.subjects.forEach(s => {
+    semestres().flatMap(subjectsOf).forEach(s => {
       s.chapters.forEach(c => {
         const mine = entries.filter(([, v]) => v.sid === s.id && v.cid === c.id);
         if (!mine.length) return;
@@ -911,9 +958,11 @@
       renderSubject(p[1], sec, sec ? p[3] : null);
     } else if (p[0] === 'revisions') {
       renderReview();
+    } else if (p[0] === 'semestre' && semestres().includes(+p[1])) {
+      renderHome(+p[1]);
     } else {
       current = [];
-      renderHome();
+      renderHome(L2.semestreCourant);
     }
     renderSidebar();
     window.scrollTo(0, 0);

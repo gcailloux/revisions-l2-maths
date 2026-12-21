@@ -2,7 +2,7 @@
    La liste PRECACHE et la VERSION sont régénérées par tools/maj-hors-ligne.ps1
    (à relancer après chaque ajout ou modification de fichier). */
 // <auto>
-const VERSION = '20261203-165610';
+const VERSION = '20261221-171806';
 const PRECACHE = [
   './',
   './index.html',
@@ -22,6 +22,12 @@ const PRECACHE = [
   './js/content/probas/denombrement.js',
   './js/content/probas/va-densite.js',
   './js/content/probas/va-discretes.js',
+  './js/content/progfonc/arbres.js',
+  './js/content/progfonc/bases.js',
+  './js/content/progfonc/ordre-superieur.js',
+  './js/content/progfonc/recursivite.js',
+  './js/content/progfonc/types.js',
+  './js/content/progfonc/zf-classes.js',
   './js/core/mathlib.js',
   './js/core/plot.js',
   './js/core/registry.js',
