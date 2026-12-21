@@ -350,7 +350,7 @@
           enonce: R`<p>On donne $\Proba(A) = ${a.tex()}$, $\Proba(B) = ${b.tex()}$ et $\Proba(A \cup B) = ${u.tex()}$.</p>
             <ol><li>Calculer $\Proba(A \cap B)$ et $\Proba(A \mid B)$.</li><li>$A$ et $B$ sont-ils indépendants ?</li></ol>`,
           correction: R`<ol><li>$\Proba(A \cap B) = \Proba(A) + \Proba(B) - \Proba(A \cup B) = ${a.tex()} + ${b.tex()} - ${u.tex()} = ${inter.tex()}$, puis $\Proba(A \mid B) = \dfrac{\Proba(A \cap B)}{\Proba(B)} = ${inter.div(b).tex()}$.</li>
-            <li>$\Proba(A)\Proba(B) = ${ab.tex()}$ ${indep ? '=' : R`\neq`} $\Proba(A \cap B)$ : ${indep ? R`<strong>$A$ et $B$ sont indépendants</strong> (et on a bien $\Proba(A \mid B) = \Proba(A)$).` : R`<strong>$A$ et $B$ ne sont pas indépendants</strong> ($\Proba(A \mid B) = ${inter.div(b).tex()} \neq \Proba(A)$).`}</li></ol>`
+            <li>$\Proba(A)\Proba(B) = ${ab.tex()} ${indep ? "=" : R`\neq`} \Proba(A \cap B)$ : ${indep ? R`<strong>$A$ et $B$ sont indépendants</strong> (et on a bien $\Proba(A \mid B) = \Proba(A)$).` : R`<strong>$A$ et $B$ ne sont pas indépendants</strong> ($\Proba(A \mid B) = ${inter.div(b).tex()} \neq \Proba(A)$).`}</li></ol>`
         };
       }
     },

@@ -286,7 +286,51 @@ window.ML = (function () {
     return neg + parts.join('\\,');
   }
 
+  /* ---------------- Arithmétique modulaire et permutations ---------------- */
+  const mod = (a, n) => ((a % n) + n) % n;
+  function egcd(a, b) { // {g, u, v} avec au + bv = g = pgcd >= 0
+    let [r0, r1, u0, u1, v0, v1] = [a, b, 1, 0, 0, 1];
+    while (r1) { const q = Math.trunc(r0 / r1); [r0, r1, u0, u1, v0, v1] = [r1, r0 - q * r1, u1, u0 - q * u1, v1, v0 - q * v1]; }
+    return r0 < 0 ? { g: -r0, u: -u0, v: -v0 } : { g: r0, u: u0, v: v0 };
+  }
+  function factor(n) { const f = []; for (let p = 2; p * p <= n; p++) { let e = 0; while (n % p === 0) { n /= p; e++; } if (e) f.push([p, e]); } if (n > 1) f.push([n, 1]); return f; }
+  const factorTex = n => (n === 1 ? '1' : factor(n).map(([p, e]) => p + (e > 1 ? '^{' + e + '}' : '')).join(' \\times '));
+  const phi = n => factor(n).reduce((x, [p]) => x / p * (p - 1), n);
+  function divisors(n) { const d = []; for (let i = 1; i <= n; i++) if (n % i === 0) d.push(i); return d; }
+  function invMod(a, n) { const e = egcd(mod(a, n), n); return e.g === 1 ? mod(e.u, n) : null; }
+  function powMod(a, k, n) { let r = 1n, b = BigInt(mod(a, n)); const N = BigInt(n); for (let e = BigInt(k); e > 0n; e >>= 1n) { if (e & 1n) r = r * b % N; b = b * b % N; } return Number(r % N); }
+  function ordMod(a, n) { if (gcd(a, n) !== 1) return null; let k = 1, x = mod(a, n); while (x !== 1 % n) { x = x * mod(a, n) % n; k++; } return k; }
+  /* Étapes de l'algorithme d'Euclide (a >= b > 0) : [{a, b, q, r}, …], la dernière avec r = 0 */
+  function euclide(a, b) { const s = []; while (b) { const q = Math.floor(a / b), r = a - b * q; s.push({ a, b, q, r }); a = b; b = r; } return s; }
+  const euclideTex = (a, b) => '\\begin{aligned}' + euclide(a, b).map(s => s.a + ' &= ' + s.b + ' \\times ' + s.q + ' + ' + (s.r || '0')).join(' \\\\ ') + '\\end{aligned}';
+  const comb2 = (x, A, y, B) => x + ' \\times ' + A + (y < 0 ? ' - ' : ' + ') + Math.abs(y) + ' \\times ' + B; // x A + y B
+  /* Remontée des divisions : lignes « g = x A + y B », de la dernière division à la première */
+  function remontee(a, b) {
+    const s = euclide(a, b).slice(0, -1), L = [];
+    if (!s.length) return { u: 0, v: 1, lignes: [] };
+    let x = 1, y = -s[s.length - 1].q; const g = s[s.length - 1].r;
+    for (let i = s.length - 1; ; i--) { L.push([x, s[i].a, y, s[i].b]); if (!i) break; [x, y] = [y, x - y * s[i - 1].q]; }
+    return { u: x, v: y, g, lignes: L };
+  }
+  const remonteeTex = (a, b) => { const t = remontee(a, b); return '\\begin{aligned}' + t.lignes.map((l, i) => (i ? '' : t.g) + ' &= ' + comb2(...l)).join(' \\\\ ') + '\\end{aligned}'; };
+  /* Permutations de {1..n} : tableau p avec p[i-1] = image de i ; produit pq = p∘q */
+  const perm = {
+    mul: (p, q) => q.map(x => p[x - 1]),
+    inv: p => { const r = []; p.forEach((x, i) => { r[x - 1] = i + 1; }); return r; },
+    id: n => Array.from({ length: n }, (_, i) => i + 1),
+    cycles(p, tous) { const vu = {}, c = []; p.forEach((_, i) => { let x = i + 1; if (vu[x]) return; const k = []; while (!vu[x]) { vu[x] = 1; k.push(x); x = p[x - 1]; } if (tous || k.length > 1) c.push(k); }); return c; },
+    from(cs, n) { return cs.reduceRight((r, c) => perm.mul(perm.id(n).map(x => { const i = c.indexOf(x); return i < 0 ? x : c[(i + 1) % c.length]; }), r), perm.id(n)); },
+    ordre: p => perm.cycles(p).reduce((l, c) => lcm(l, c.length), 1),
+    sign: p => (perm.cycles(p).reduce((s, c) => s + c.length - 1, 0) % 2 ? -1 : 1),
+    type: p => perm.cycles(p, true).map(c => c.length).sort((x, y) => y - x),
+    pow(p, k) { let r = perm.id(p.length); for (let i = 0; i < k; i++) r = perm.mul(p, r); return r; },
+    cyc: c => '(' + c.join('\\ ') + ')',
+    tex(p) { const c = perm.cycles(p); return c.length ? c.map(perm.cyc).join('') : '\\mathrm{id}'; },
+    mat: p => '\\begin{pmatrix}' + p.map((_, i) => i + 1).join(' & ') + ' \\\\ ' + p.join(' & ') + '\\end{pmatrix}'
+  };
+
   return {
+    mod, egcd, factor, factorTex, phi, divisors, invMod, powMod, ordMod, euclide, euclideTex, comb2, remontee, remonteeTex, perm,
     rng, newSeed, gcd, lcm, sqrtSimplify, Frac, F, dec, decTxt, tex, poly, lin, xMinus,
     factored, polyFromRoots, minusLambda, mat, vec, tuple, ident, matMul, matVec, subLambda,
     det, trace, rref, kernel, rank, inv, unimod, isProportional, primitive,

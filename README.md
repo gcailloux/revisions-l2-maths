@@ -25,6 +25,10 @@ genre ») et **Fiches méthodes** (cas typiques et démarche de résolution).
   erreurs de formules, valeurs indéfinies et corrections détaillées manquantes, y compris pour les
   exercices générés.
 
+- Même contrôle sans navigateur (Node) : `node tools/verif-maths.js arith-groupes groupes 300`.
+  Si un exercice généré renvoie une fonction `verif()`, elle est exécutée : elle recalcule la réponse
+  par une autre méthode (énumération) et doit renvoyer `true`.
+
 - Vérifier le code Haskell d'un chapitre (développement, avec Node) :
   `node --stack-size=4000 tools/verif-haskell.js arbres 40`. Chaque ligne `> expr ==> résultat` est évaluée
   et comparée, avec vérification des types, y compris dans 40 tirages de chaque générateur. L'évaluateur
@@ -61,7 +65,8 @@ modifications s'affichent immédiatement.
 index.html                 page unique, liste des scripts de contenu
 css/style.css              mise en page, thème clair/sombre
 js/core/registry.js        registre L2 (matières, chapitres)
-js/core/mathlib.js         ML : aléatoire reproductible, fractions, matrices, LaTeX, dénombrement
+js/core/mathlib.js         ML : aléatoire reproductible, fractions, matrices, LaTeX, dénombrement,
+                           arithmétique (Euclide, φ, ordres), permutations (ML.perm)
 js/content/subjects.js     matières et plans de chapitres
 js/content/<matière>/<chapitre>.js   contenu d'un chapitre
 js/app.js                  routage et rendu

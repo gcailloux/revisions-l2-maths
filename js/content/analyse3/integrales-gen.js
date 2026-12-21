@@ -198,7 +198,7 @@
             <p>2. $I_0 = \frac{1}{${a}}$ (référence). Pour $X \gt 0$, par parties avec $u = x^k$, $v' = e^{${ea}}$, $v = -\frac1{${a}}e^{${ea}}$ :</p>
             $$\int_0^X x^ke^{${ea}}\dd x = \Big[-\tfrac{1}{${a}}x^ke^{${ea}}\Big]_0^X + \frac{k}{${a}}\int_0^X x^{k-1}e^{${ea}}\dd x.$$
             <p>Le crochet vaut $-\frac1{${a}}X^ke^{-${a === 1 ? '' : a}X} \to 0$ ; les intégrales convergeant, $I_k = \frac{k}{${a}}I_{k-1}$.</p>
-            <p>3. ${chain.join(', ')} : $${vals.join(',\\ ')}$. Plus généralement $I_k = \dfrac{k!}{${a}^{k+1}}$, d'où <strong>$I_${n} = ${I(n).tex()}$</strong>.</p>`,
+            <p>3. $${chain.join(',\\ ')}$ : $${vals.join(',\\ ')}$. Plus généralement $I_k = \dfrac{k!}{${a}^{k+1}}$, d'où <strong>$I_${n} = ${I(n).tex()}$</strong>.</p>`,
           detail: {
             but: R`<p>Calculer $\int_0^{+\infty}${xn(n)}e^{${ea}}\dd x$ par intégrations par parties successives.</p>`,
             methode: R`<p>Convergence par $x^2f(x) \to 0$ ; IPP <strong>sur un segment</strong> $[0, X]$ puis $X \to +\infty$ ; relation de récurrence.</p>`,
@@ -243,7 +243,7 @@
             etapes: [
               R`<b>Convergence.</b> $\frac{1}{${den}} \sim \frac1{x^2}$ en $+\infty$, fonction positive : convergence.`,
               R`<b>Coefficients.</b> En multipliant par $${xp(p)}$ et en faisant $x = ${-p}$ : $\alpha = \frac{1}{${-p} + ${q}} = ${F(1, d).tex()}$ ; de même $\beta = ${F(-1, d).tex()}$.`,
-              R`<b>Primitive.</b> ${coef}$\big(\ln(${xp(p)}) - \ln(${xp(q)})\big) = ${coef}\ln\frac{${xp(p)}}{${xp(q)}}$ (les quantités sont positives).`,
+              R`<b>Primitive.</b> $${coef}\big(\ln(${xp(p)}) - \ln(${xp(q)})\big) = ${coef}\ln\frac{${xp(p)}}{${xp(q)}}$ (les quantités sont positives).`,
               R`<b>Limite en $+\infty$.</b> $\frac{${xp(p)}}{${xp(q)}} \to 1$, $\ln 1 = 0$.`,
               R`<b>Valeur.</b> $0 - ${coef}\ln\frac{${a + p}}{${a + q}} = ${coef}${lnTex}$.`
             ],
