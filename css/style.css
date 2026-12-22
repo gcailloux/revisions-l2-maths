@@ -321,6 +321,8 @@ pre.pseudo .tk-kw { font-weight: 700; }
 .badge.b-review { background: var(--review-bg); color: var(--review); }
 .exo-body { font-family: var(--font-text); font-size: var(--text-size); }
 .exo-body > p:first-child { margin-top: 0; }
+/* Listes de formules : les fractions superposées ne doivent pas se toucher */
+.exo-body li + li, .exo-ind li + li, .exo-cor li + li, .xc-body li + li, .xc-cor li + li, .blk-body li + li { margin-top: 8px; }
 .exo-ind, .exo-cor { margin-top: 12px; border-radius: 8px; padding: 12px 16px; font-family: var(--font-text); font-size: var(--text-size); overflow-x: auto; }
 .exo-ind { background: var(--review-bg); }
 .exo-cor { background: var(--ex-bg); border-left: 4px solid var(--ex); }

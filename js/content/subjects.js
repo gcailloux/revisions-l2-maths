@@ -118,7 +118,13 @@ L2.subject({
       'Intégration terme à terme',
       'Dérivation terme à terme',
       'Étudier la fonction somme'] },
-    { id: 'series-entieres', title: 'Séries entières' },
+    { id: 'series-entieres', title: 'Séries entières', sections: [
+      'Rayon de convergence',
+      'Calculer un rayon de convergence',
+      'Somme et produit de séries entières',
+      'Régularité de la somme',
+      'Fonctions développables en série entière',
+      'Applications'] },
     { id: 'plusieurs-variables', title: 'Fonctions de plusieurs variables' }
   ]
 });
